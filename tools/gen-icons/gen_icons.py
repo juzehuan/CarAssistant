@@ -42,12 +42,15 @@ ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
 BACK_COLOR = "#1E54E5"
 
 # 传统启动图标各密度标准尺寸（48dp 基准）
+# 车机 launcher 有的按图标"固有像素尺寸"直接绘制、不做缩放，标准 48dp 会显得偏小；
+# 这里用 ICON_SCALE 统一放大观感（1.5 ≈ 72dp）。改这一个值即可整体调大/调小。
+ICON_SCALE = 1.5
 DENSITIES = [
-    ("mdpi", 48),
-    ("hdpi", 72),
-    ("xhdpi", 96),
-    ("xxhdpi", 144),
-    ("xxxhdpi", 192),
+    ("mdpi", int(round(48 * ICON_SCALE))),
+    ("hdpi", int(round(72 * ICON_SCALE))),
+    ("xhdpi", int(round(96 * ICON_SCALE))),
+    ("xxhdpi", int(round(144 * ICON_SCALE))),
+    ("xxxhdpi", int(round(192 * ICON_SCALE))),
 ]
 
 ROUND_MASK_SS = 4  # 圆形遮罩超采样倍数，保证边缘平滑
